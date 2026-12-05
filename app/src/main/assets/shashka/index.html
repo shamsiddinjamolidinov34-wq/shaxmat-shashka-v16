@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081d1c">
+  <meta name="description" content="Internet talab qilmaydigan, o‘zbekcha ovozli rus shashkasi.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Shashka — ovozli o‘yin</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Shashka o‘yini">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <h1 class="brand-name">Shashka</h1>
+      </div>
+      <div class="top-actions">
+        <button id="top-home" class="icon-button hidden" type="button" aria-label="Bosh sahifaga qaytish" data-voice="back">← <span class="sr-only">Bosh sahifa</span></button>
+        <button id="top-settings" class="icon-button" type="button" aria-label="Sozlamalar" data-voice="settings">⚙ <span class="sr-only">Sozlamalar</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home-view" class="panel home-view" aria-labelledby="home-title">
+        <p class="eyebrow">Oflayn · Ovozli · O‘zbekcha</p>
+        <h2 id="home-title" class="home-title">Shashka</h2>
+        <p class="home-description">Qo‘lda doskani paypaslab, buyruq tugmalari, matn yoki «Ovozli yurish» orqali o‘ynash mumkin. Har bir katak va yurish ovoz bilan o‘qiladi.</p>
+        <div id="preview-board" class="preview-board" aria-hidden="true"></div>
+        <button id="start-game" class="primary-button" type="button" data-voice="start">Shashka o‘yinini boshlash</button>
+        <div class="menu-grid">
+          <button id="open-settings" class="secondary-button" type="button" data-voice="settings">Sozlamalar</button>
+        </div>
+      </section>
+
+      <section id="game-view" class="panel game-panel hidden" aria-labelledby="game-title">
+        <div class="game-top">
+          <h2 id="game-title">O‘yin maydoni</h2>
+          <div id="turn-pill" class="turn-pill" aria-label="Navbat">
+            <span id="turn-dot" class="turn-dot" aria-hidden="true"></span>
+            <span id="turn-name">Oq yuradi</span>
+          </div>
+        </div>
+        <div id="shashka-clocks-bar" style="display:flex;gap:8px;margin-bottom:8px;">
+          <div id="shashka-white-clock" style="flex:1;padding:8px;background:#102b2a;border:1px solid #2b5a57;border-radius:8px;font-weight:700;text-align:center;">⬜ Oq: 10:00</div>
+          <div id="shashka-black-clock" style="flex:1;padding:8px;background:#102b2a;border:1px solid #2b5a57;border-radius:8px;font-weight:700;text-align:center;">⬛ Qora: 10:00</div>
+        </div>
+        <p id="status-line" class="status-line" aria-live="polite">Donani tanlang.</p>
+        <div class="checker-legend" aria-label="Oq dona va qora dona">
+          <span>⚪ Oq dona</span>
+          <span>⚫ Qora dona</span>
+        </div>
+        <section id="command-controls" class="command-controls" aria-labelledby="command-controls-title">
+          <h3 id="command-controls-title">O‘yin buyruqlari</h3>
+          <p id="command-instruction" tabindex="-1" aria-live="polite">Yurishi mumkin bo‘lgan donangizni buyruq tugmalaridan tanlang.</p>
+          <div id="command-buttons" class="command-buttons"></div>
+        </section>
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Shashka doskasi"></div>
+        </div>
+        <div style="display:flex;gap:8px;width:min(100%,570px);margin:10px auto 0;">
+          <button id="shashka-voice-btn" class="secondary-button" type="button" style="width:auto;flex:1;">🗣️ Ovozli yurish</button>
+          <input id="shashka-move-input" type="text" placeholder="Yurish (masalan: a3 b4)" style="flex:1;padding:10px;border-radius:12px;background:#0e2624;border:1px solid #2b5a57;color:#fff;" aria-label="Matn orqali yurish kiritish" />
+          <button id="shashka-move-submit" class="secondary-button" type="button" style="width:auto;">Yurish</button>
+        </div>
+        <div class="board-controls">
+          <button id="shashka-clock-sound-btn" type="button" aria-pressed="true">⏱️ Soat ovozi: Yoniq</button>
+          <button id="shashka-mic-btn" type="button" disabled aria-pressed="false">🎤 Mikrofon</button>
+          <button id="restart-game" type="button" data-voice="new-game">Yangi o‘yin</button>
+          <button id="show-guide-game" type="button" data-voice="guide">Qoidalar</button>
+          <button id="exit-game" type="button" data-voice="back">Chiqish</button>
+        </div>
+        <div id="end-card" class="end-card hidden" role="status" aria-live="assertive">
+          <h3 id="result-title">O‘yin tugadi</h3>
+          <p id="result-description"></p>
+          <div class="end-actions">
+            <button id="play-again" class="primary-button" type="button" data-voice="new-game">Yana o‘ynash</button>
+            <button id="end-home" class="secondary-button" type="button" data-voice="back">Bosh sahifa</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings-view" class="panel settings-panel hidden" aria-labelledby="settings-title">
+        <h2 id="settings-title" class="page-title">Sozlamalar</h2>
+        <div class="settings-section">
+          <h3>O‘yin turi</h3>
+          <div class="settings-row" role="group" aria-label="O‘yin turini tanlang">
+            <button class="choice-button" type="button" data-mode="local" aria-pressed="true" data-voice="mode-local">🤖 Kompyuter (Bot) bilan o‘ynash</button>
+            <button class="choice-button" type="button" data-mode="two" aria-pressed="false" data-voice="mode-two">Ikki kishi, bitta telefonda</button>
+            <button class="choice-button" type="button" data-mode="online" aria-pressed="false">🌐 Onlayn (Server orqali)</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Sizning rangingiz (Bot bilan o‘yinda)</h3>
+          <div class="settings-row" role="group" aria-label="Dona rangini tanlang">
+            <button class="choice-button color-choice" type="button" data-shashka-color="white" aria-pressed="true">⬜ Oq donalar (birinchi yuradi)</button>
+            <button class="choice-button color-choice" type="button" data-shashka-color="black" aria-pressed="false">⬛ Qora donalar</button>
+            <button class="choice-button color-choice" type="button" data-shashka-color="random" aria-pressed="false">🎲 Tasodifiy</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Doska rangi (zaif ko‘ruvchilar uchun)</h3>
+          <div class="settings-row" role="group" aria-label="Doska rangini tanlang">
+            <button class="choice-button theme-choice" type="button" data-shashka-theme="classic" aria-pressed="true">Yuqori kontrast (Oq / Qora)</button>
+            <button class="choice-button theme-choice" type="button" data-shashka-theme="yellow" aria-pressed="false">Sariq / Qora (zaif ko‘ruvchilar uchun)</button>
+            <button class="choice-button theme-choice" type="button" data-shashka-theme="emerald" aria-pressed="false">Zumrad / Krem (ko‘zni asrovchi)</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Vaqt nazorati</h3>
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <input id="shashka-clock-enabled" type="checkbox" checked />
+            <span>Vaqt bilan o‘ynash</span>
+          </label>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <input id="shashka-init-min" type="number" min="0" max="180" value="10" style="width:72px;padding:6px;" aria-label="Daqiqa" />
+            <span>daq</span>
+            <input id="shashka-init-sec" type="number" min="0" max="59" value="0" style="width:72px;padding:6px;" aria-label="Soniya" />
+            <span>sek</span>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <input id="shashka-inc-enabled" type="checkbox" />
+            <span>Har yurishda avtomatik vaqt qo‘shilsin</span>
+          </label>
+          <div id="shashka-inc-box" class="hidden" style="display:flex;flex-direction:column;gap:6px;padding:8px;background:#0f2928;border-radius:8px;">
+            <div style="display:flex;gap:8px;">
+              <input id="shashka-inc-val" type="number" min="0" max="300" value="5" style="width:80px;padding:6px;" aria-label="Bonus vaqt" />
+              <select id="shashka-inc-unit" style="flex:1;padding:6px;" aria-label="Vaqt birligi">
+                <option value="sec">Sekund</option>
+                <option value="min">Daqiqa</option>
+              </select>
+            </div>
+            <label>Nechanchi yurishdan boshlab qo‘shilsin?
+              <input id="shashka-inc-start" type="number" min="1" max="200" value="1" style="width:80px;padding:6px;margin-left:6px;" />
+            </label>
+          </div>
+        </div>
+        <div id="shashka-online-lobby" class="settings-section">
+          <h3>Onlayn o‘yin (Xona va Server)</h3>
+          <input id="shashka-server-url" type="text" value="wss://broker.emqx.io:8084/mqtt" style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;" aria-label="Server manzili" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button id="shashka-connect-btn" class="secondary-button" type="button">Serverga ulanish</button>
+            <button id="shashka-create-room-btn" class="secondary-button" type="button" disabled>Xona yaratish</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:6px;">
+            <input id="shashka-join-code" type="text" placeholder="Xona kodi (A1B2C3)" style="flex:1;padding:8px;" />
+            <button id="shashka-join-room-btn" class="secondary-button" type="button" disabled>Kirish</button>
+          </div>
+          <p id="shashka-online-status" aria-live="polite" style="margin:4px 0;font-weight:700;">Holat: Ulanmagan</p>
+        </div>
+        <div class="settings-section">
+          <h3>Ovoz va musiqa</h3>
+          <div class="toggle-row">
+            <span id="speech-label">O‘zbekcha ovozli xabarlar</span>
+            <button id="speech-toggle" class="toggle" type="button" aria-labelledby="speech-label" aria-pressed="true"><span class="sr-only">Ovozli xabarlarni yoqish yoki o‘chirish</span></button>
+          </div>
+          <div class="toggle-row">
+            <span id="music-label">Bosh sahifadagi fon ohangi</span>
+            <button id="music-toggle" class="toggle" type="button" aria-labelledby="music-label" aria-pressed="true"><span class="sr-only">Fon ohangini yoqish yoki o‘chirish</span></button>
+          </div>
+          <div class="toggle-row">
+            <span id="effects-label">Yurish va natija effektlari</span>
+            <button id="effects-toggle" class="toggle" type="button" aria-labelledby="effects-label" aria-pressed="true"><span class="sr-only">Effektlarni yoqish yoki o‘chirish</span></button>
+          </div>
+        </div>
+        <button id="open-guide" class="secondary-button" type="button" data-voice="guide">O‘yin qo‘llanmasi</button>
+        <button id="settings-back" class="secondary-button" type="button" data-voice="back">Orqaga</button>
+      </section>
+
+      <section id="guide-view" class="panel guide-panel hidden" aria-labelledby="guide-title">
+        <h2 id="guide-title" class="page-title">Shashka qo‘llanmasi</h2>
+        <h3>Taxta va maqsad</h3>
+        <p>O‘yin 8×8 taxtaning 32 ta qora katagida o‘ynaladi. Har tomonda 12 tadan dona bo‘ladi. Oq dona birinchi yuradi, so‘ng navbatlar almashadi. Maqsad — raqibning hamma donasini olish yoki unga qonuniy yurish qoldirmaslik.</p>
+        <p>Telefon bilan o‘ynaganda sizga oq yoki qora dona tasodifiy beriladi. Oq doim birinchi yuradi; agar sizga qora rang tushsa, avval telefon raqibi yuradi. Ikki kishilik rejimda oq boshlaydi.</p>
+        <h3>Oddiy dona</h3>
+        <ul>
+          <li>Oddiy dona oldinga, qiya bo‘ylab bir katak yuradi.</li>
+          <li>Raqib donasini qiya yo‘nalishda oldinga ham, orqaga ham urishi mumkin.</li>
+          <li>Urish imkoni bo‘lsa, urish majburiy. Bir nechta urish yo‘li bo‘lsa, istalgan qonuniy yo‘l tanlanadi; eng ko‘p donani urish shart emas.</li>
+          <li>Bir dona bilan urish davom etishi mumkin bo‘lsa, shu yurishda davom eting.</li>
+        </ul>
+        <h3>Damka</h3>
+        <ul>
+          <li>Dona qarshi tomonning oxirgi qatoriga yetishi bilan darhol damka bo‘ladi. Agar urish zanjiri o‘rtasida damka bo‘lsa, o‘sha zahoti damka kabi urishni davom ettiradi.</li>
+          <li>Damka qiya bo‘ylab taxtaning bo‘sh kataklari bo‘ylab istalgan masofaga yuradi.</li>
+          <li>Damka raqib donasini uzoqdan urib, uning narigi tomonidagi bo‘sh kataklardan biriga qo‘nishi mumkin.</li>
+        </ul>
+        <h3>Urish va natija</h3>
+        <p>Urish zanjiri to‘liq tugaguncha olingan donalar taxtada qoladi va shu yurishda qayta olinmaydi; zanjir tugagach chiqariladi. Raqib donalari tugasa yoki u yurish qila olmasa — g‘alaba. Bir xil holat uch marta takrorlansa durang. Hech qanday dona olinmay, oddiy dona ham yurmay, har ikki tomon 40 tadan yurish qilsa durang. Uchta damka bitta damkaga qarshi qolgan holatda, uch damkali tomon 15 tadan yurish ichida g‘alaba qozonmasa durang bo‘ladi.</p>
+        <p class="guide-note">Donani tanlash va yurish uchun katakka bir martadan bosing. Har bir katak ovoz bilan nomlanadi, mumkin bo‘lgan yurishlar taxtada ajratib ko‘rsatiladi.</p>
+        <button id="guide-back" class="secondary-button" type="button" data-voice="back">Orqaga</button>
+        <p class="author-credit">Shamsiddin Jamoliddinov</p>
+      </section>
+    </main>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

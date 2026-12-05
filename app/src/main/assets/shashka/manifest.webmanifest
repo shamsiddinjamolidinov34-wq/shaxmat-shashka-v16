@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Ovozli shashka",
+  "short_name": "Shashka",
+  "description": "Oflayn o‘zbekcha ovozli rus shashkasi.",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081d1c",
+  "theme_color": "#081d1c",
+  "icons": [{
+    "src": "./icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}

@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121417">
+
+    <!-- 1. SETUP SCREEN -->
+    <ScrollView
+        android:id="@+id/layoutSetupScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="♟️ Shaxmat — O'yin sozlamalari"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:paddingBottom="10dp" />
+
+            <Button
+                android:id="@+id/btnOpenShashka"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
+                android:backgroundTint="#0F766E"
+                android:text="⚫⚪ Shashka o'yinini ochish"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Doska ko'rinishi (zaif ko'ruvchilar uchun):"
+                android:textColor="#E5E7EB"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerTheme"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="#262A33"
+                android:contentDescription="Doska ko'rinish mavzusi" />
+
+            <CheckBox
+                android:id="@+id/cbTts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Ovozli o'qish (TTS) yoqilgan"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="O'yin rejimi:"
+                android:textColor="#E5E7EB"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerMode"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="#262A33"
+                android:contentDescription="O'yin rejimi: Offlayn, Onlayn yoki Shug'ullanish" />
+
+            <!-- Time Controls (hidden in Training mode) -->
+            <LinearLayout
+                android:id="@+id/layoutTimeSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <CheckBox
+                    android:id="@+id/cbClockEnabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:checked="true"
+                    android:text="Vaqt nazoratini yoqish"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Boshlang'ich vaqt (qo'lda kiriting):"
+                    android:textColor="#E5E7EB"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp">
+
+                    <EditText
+                        android:id="@+id/etInitMinutes"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="#2A303C"
+                        android:hint="Daqiqa"
+                        android:inputType="number"
+                        android:padding="8dp"
+                        android:text="10"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" daq  "
+                        android:textColor="#FFFFFF" />
+
+                    <EditText
+                        android:id="@+id/etInitSeconds"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="#2A303C"
+                        android:hint="Soniya"
+                        android:inputType="number"
+                        android:padding="8dp"
+                        android:text="0"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" sek"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/cbIncrementEnabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:checked="false"
+                    android:text="Har yurishda avtomatik vaqt qo'shilsin (ixtiyoriy)"
+                    android:textColor="#FACC15" />
+
+                <LinearLayout
+                    android:id="@+id/layoutIncrementParams"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:background="#1E222B"
+                    android:padding="10dp"
+                    android:layout_marginTop="4dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Har bir yurishda qo'shiladigan vaqt va birligi:"
+                        android:textColor="#E5E7EB"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="4dp">
+
+                        <EditText
+                            android:id="@+id/etIncrementValue"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_weight="1"
+                            android:background="#2A303C"
+                            android:hint="Miqdor"
+                            android:inputType="number"
+                            android:padding="8dp"
+                            android:text="5"
+                            android:textColor="#FFFFFF" />
+
+                        <Space
+                            android:layout_width="8dp"
+                            android:layout_height="1dp" />
+
+                        <Spinner
+                            android:id="@+id/spinnerIncrementUnit"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_weight="1"
+                            android:background="#2A303C"
+                            android:contentDescription="Bonus vaqt birligi: Sekund yoki Daqiqa" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Nechanchi yurishdan keyin avtomatik vaqt qo'shila boshlansin?"
+                        android:textColor="#E5E7EB"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etIncrementStartMove"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="4dp"
+                        android:background="#2A303C"
+                        android:hint="Masalan: 1 (yoki 10)"
+                        android:inputType="number"
+                        android:padding="8dp"
+                        android:text="1"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#9CA3AF" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Offline Settings -->
+            <LinearLayout
+                android:id="@+id/layoutOffline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Kompyuter darajasi:"
+                    android:textColor="#E5E7EB"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerAiLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#2A303C"
+                    android:contentDescription="Kompyuter darajasi" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Sizning rangingiz:"
+                    android:textColor="#E5E7EB"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerPlayerColor"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#2A303C"
+                    android:contentDescription="O'yinchi rangi" />
+
+                <CheckBox
+                    android:id="@+id/cbAiHintSetup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:checked="false"
+                    android:text="💡 Kompyuter taklifi (eng optimal yurishni ko'rsatish)"
+                    android:textColor="#34D399" />
+
+                <Button
+                    android:id="@+id/btnStartOffline"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="12dp"
+                    android:text="▶ Offlayn o'yinni boshlash"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Online Settings -->
+            <LinearLayout
+                android:id="@+id/layoutOnline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:paddingTop="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Onlayn server manzili (Standart yoki o'z serveringiz):"
+                    android:textColor="#E5E7EB"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etServerUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#2A303C"
+                    android:hint="wss://... yoki ws://..."
+                    android:padding="8dp"
+                    android:text="wss://broker.emqx.io:8084/mqtt"
+                    android:textColor="#FFFFFF" />
+
+                <Button
+                    android:id="@+id/btnConnectServer"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Serverga ulanish" />
+
+                <Button
+                    android:id="@+id/btnCreateRoom"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:enabled="false"
+                    android:text="Yangi xona yaratish" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="6dp">
+
+                    <EditText
+                        android:id="@+id/etRoomCode"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="#2A303C"
+                        android:hint="Xona kodi (A1B2C3)"
+                        android:padding="8dp"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#9CA3AF" />
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/btnJoinRoom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="46dp"
+                        android:enabled="false"
+                        android:text="Kirish" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvOnlineStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Holat: Ulanmagan"
+                    android:textColor="#FACC15" />
+            </LinearLayout>
+
+            <!-- Training & Analysis Mode Settings -->
+            <LinearLayout
+                android:id="@+id/layoutTrainingSetup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="#1E293B"
+                android:padding="12dp"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📚 Shug'ullanish va Tahlil bo'limi haqida:"
+                    android:textColor="#FACC15"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTrainingIntro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Bu bo'limda doskaga istalgan toshni terib partiya yoki vaziyatni kiritishingiz mumkin. Katak ustiga bossangiz toshlar ro'yxati chiqadi. So'ng 'Tahlilni boshlash' tugmasini bosib turli yurishlarni sinab ko'ring, ortga qaytaring va grossmeyster botning eng yaxshi 3 ta taklifini ko'ring."
+                    android:textColor="#E5E7EB"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnStartTraining"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="12dp"
+                    android:text="📚 Shug'ullanish doskasini ochish"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 2. FULL-SCREEN GAMEPLAY / TRAINING SCREEN -->
+    <ScrollView
+        android:id="@+id/layoutGameScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <!-- Sequential Clocks & Move Number -->
+            <LinearLayout
+                android:id="@+id/layoutClocksBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:id="@+id/tvWhiteClock"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="#232730"
+                    android:padding="8dp"
+                    android:text="⬜ Oq: 10:00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/tvMoveNumber"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#1E3A8A"
+                    android:padding="8dp"
+                    android:text="Xod: 1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/tvBlackClock"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="#232730"
+                    android:padding="8dp"
+                    android:text="⬛ Qora: 10:00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Advantage / Points Scale -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#1E222B"
+                android:padding="6dp"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:id="@+id/tvAdvantage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ustunlik: Teng (0.0 ball)"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <ProgressBar
+                    android:id="@+id/pbAdvantage"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="3dp"
+                    android:max="100"
+                    android:progress="50"
+                    android:progressTint="#FFFFFF"
+                    android:progressBackgroundTint="#4B5563" />
+            </LinearLayout>
+
+            <!-- Status -->
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1E293B"
+                android:padding="7dp"
+                android:text="Navbat: OQLAR"
+                android:textColor="#FACC15"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:accessibilityLiveRegion="polite" />
+
+            <!-- AI Hint / Top-3 Analysis Box -->
+            <TextView
+                android:id="@+id/tvAiHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:background="#064E3B"
+                android:padding="7dp"
+                android:layout_marginTop="4dp"
+                android:text="💡 Kompyuter taklifi: hisoblanmoqda..."
+                android:textColor="#6EE7B7"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:accessibilityLiveRegion="polite" />
+
+            <!-- Chess Board -->
+            <uz.shaxmat.accessible.ChessBoardView
+                android:id="@+id/chessBoardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Training Controls (Visible only in Training Mode) -->
+            <LinearLayout
+                android:id="@+id/layoutTrainingControls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="#1E222B"
+                android:padding="8dp"
+                android:layout_marginBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnTrainTogglePhase"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="▶ Tahlilni boshlash" />
+
+                    <Space
+                        android:layout_width="6dp"
+                        android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/btnTrainUndo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="↩️ Orqaga" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/btnTrainClear"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🧹 Tozalash" />
+
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/btnTrainReset"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="♟️ Boshlang'ich" />
+
+                    <Space
+                        android:layout_width="4dp"
+                        android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/btnTrainSwitchTurn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🔄 Navbat" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnTrainAnalyze"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#047857"
+                    android:text="📊 Eng yaxshi 3 ta yurishni tahlil qilish" />
+            </LinearLayout>
+
+            <!-- In-game AI Hint Toggle (Offline only) -->
+            <CheckBox
+                android:id="@+id/cbAiHintGame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                android:text="💡 Kompyuter taklifini yoqish"
+                android:textColor="#34D399" />
+
+            <CheckBox
+                android:id="@+id/cbClockSoundGame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="⏱️ Soat ovozini yoqish"
+                android:textColor="#93C5FD" />
+
+            <!-- Action Controls -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp">
+
+                <Button
+                    android:id="@+id/btnMic"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="🎤 Mikrofon" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnFlip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔄"
+                    android:contentDescription="Doskani aylantirish" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnResign"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="#B91C1C"
+                    android:text="🏳️"
+                    android:contentDescription="Taslim bo'lish" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnBackToSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚙️"
+                    android:contentDescription="Sozlamalarga qaytish" />
+            </LinearLayout>
+
+            <!-- Text Move Input -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etMoveInput"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:background="#232730"
+                    android:hint="Yurish (e2e4, Nf3, O-O)"
+                    android:padding="8dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#9CA3AF"
+                    android:inputType="text" />
+
+                <Space
+                    android:layout_width="6dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnSubmitMove"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:text="Yurish" />
+            </LinearLayout>
+
+            <!-- Move History -->
+            <TextView
+                android:id="@+id/tvMoveHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#1E222B"
+                android:padding="8dp"
+                android:text="Yurishlar tarixi:"
+                android:textColor="#E5E7EB"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
